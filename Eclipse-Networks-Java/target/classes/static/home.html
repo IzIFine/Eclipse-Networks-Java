@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" type="text/css" href="css/home.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECLIPSE NETWORKS - Главная</title>
+</head>
+<body>
+    <div class="matrix-bg">
+        <div class="matrix-gradient"></div>
+        <div class="matrix-grid"></div>
+        <div id="matrix-lines"></div>
+        <div class="matrix-fade-top"></div>
+        <div class="matrix-fade-bottom"></div>
+    </div>
+    <header>
+        <div class="left-section">
+            <div class="logo">
+                <div></div>
+            </div>
+            <h1 class="brand-text">ECLIPSE NETWORKS</h1>
+        </div>
+        
+        <nav id="nav-links">
+            <a href="home.html" class="active">Главная</a>
+            <a href="services.html">Услуги</a>
+            <a href="audits.html">Аудиты</a>
+            <a href="faq.html">FAQ</a>
+            <a href="contacts.html">Контакты</a>
+        </nav>
+    </header>
+    <div class="welcome-block">
+        <div class="glass-morphism content">
+            <div class="header">
+                <div class="icon-section">
+                    <div class="line"></div>
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    </svg>
+                    <div class="line reverse"></div>
+                </div>
+                <h1>Главная</h1>
+                <p class="subtitle">Добро пожаловать в ECLIPSE NETWORKS!</p>
+            </div>
+            <p>Учебная веб-платформа Eclipse Networks помогает сотрудникам распознавать
+            распространённые киберугрозы, выбирать безопасные действия и повышать
+            уровень корпоративной информационной безопасности.</p>
+            <div class="buttons">
+                <button class="primary" onclick="window.location.href='services.html'">ИЗУЧИТЬ УСЛУГИ</button>
+                <button class="access-btn" onclick="window.location.href='audits.html'">ДОСТУП ДЛЯ СОТРУДНИКОВ</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        const linesContainer = document.getElementById('matrix-lines');
+        const numLines = 80;
+        for (let i = 0; i < numLines; i++) {
+            const line = document.createElement('div');
+            line.className = 'matrix-line';
+            line.style.left = Math.random() * 100 + '%';
+            const duration = 8 + Math.random() * 6;
+            line.style.animationDuration = duration + 's';
+            line.style.animationDelay = -(Math.random() * duration) + 's';
+            linesContainer.appendChild(line);
+        }
+
+        function setActiveLink() {
+            const links = document.querySelectorAll('#nav-links a');
+            const currentPath = window.location.pathname.split('/').pop();
+            const currentFile = currentPath ? currentPath.split('?')[0] : '';
+
+            links.forEach(link => {
+                link.classList.remove('active');
+                const linkHref = link.getAttribute('href');
+                if (linkHref === currentFile) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('load', setActiveLink);
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+

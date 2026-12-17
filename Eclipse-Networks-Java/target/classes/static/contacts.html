@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECLIPSE NETWORKS - Контакты</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <div class="matrix-bg">
+        <div class="matrix-gradient"></div>
+        <div class="matrix-grid"></div>
+        <div id="matrix-lines"></div>
+        <div class="matrix-fade-top"></div>
+        <div class="matrix-fade-bottom"></div>
+    </div>
+
+    <header>
+        <div class="left-section">
+            <div class="logo">
+                <div></div>
+            </div>
+            <h1 class="brand-text">ECLIPSE NETWORKS</h1>
+        </div>
+        
+        <nav id="nav-links">
+            <a href="home.html">Главная</a>
+            <a href="services.html">Услуги</a>
+            <a href="audits.html">Аудиты</a>
+            <a href="faq.html">FAQ</a>
+            <a href="contacts.html">Контакты</a>
+        </nav>
+    </header>
+    
+    <div class="container mx-auto px-6 py-10">
+        <h1 class="contacts-title">СВЯЗЬ С ОТДЕЛОМ</h1>
+        >
+        <div class="space-y-6"> 
+            <div class="border-l-2 border-red-500 pl-6 py-3">
+                <p class="text-xs text-gray-500 uppercase tracking-widest mb-1">Электронная почта</p>
+                <p class="text-lg text-white font-mono">security@eclipse-networks.com</p>
+            </div>
+            
+            <div class="border-l-2 border-red-500 pl-6 py-3">
+                <p class="text-xs text-gray-500 uppercase tracking-widest mb-1">Прямая линия</p>
+                <p class="text-lg text-white font-mono">+7 (495) 000-00-00</p>
+            </div>
+            
+            <div class="border-l-2 border-red-500 pl-6 py-3">
+                <p class="text-xs text-gray-500 uppercase tracking-widest mb-1">Локация</p>
+                <p class="text-lg text-white font-mono">Москва, ул. Кибербезопасности, 1</p>
+                <p class="text-xs text-gray-500 mt-1">Доступ по пропускам уровня A+</p>
+            </div>
+        </div>
+    </div>
+    <script>
+        const linesContainer = document.getElementById('matrix-lines');
+        const numLines = 80;
+        for (let i = 0; i < numLines; i++) {
+            const line = document.createElement('div');
+            line.className = 'matrix-line';
+            line.style.left = Math.random() * 100 + '%';
+            const duration = 8 + Math.random() * 6;
+            line.style.animationDuration = duration + 's';
+            line.style.animationDelay = -(Math.random() * duration) + 's';
+            linesContainer.appendChild(line);
+        }
+
+        function setActiveLink() {
+            const links = document.querySelectorAll('#nav-links a');
+            const currentPath = window.location.pathname.split('/').pop();
+            const currentFile = currentPath ? currentPath.split('?')[0] : '';
+
+            links.forEach(link => {
+                link.classList.remove('active');
+                const linkHref = link.getAttribute('href');
+                if (linkHref === currentFile) {
+                    link.classList.add('active');
+                }
+            });
+        }
+  
+        window.addEventListener('load', setActiveLink);
+    </script>
+</body>
+</html>
+

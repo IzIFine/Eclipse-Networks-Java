@@ -1,0 +1,400 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+@font-face {
+    font-family: 'Orbitron';
+    src: url('Orbitron.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4; 
+    line-height: 1.6;
+}
+
+header {
+    background-color: #000000;
+    color: white;
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    /* Добавляем красивую обводку снизу */
+    border-bottom: 2px solid rgba(0, 255, 225, 0.2); 
+    box-shadow: 0 2px 4px rgba(0, 191, 255, 0.3); 
+}
+
+
+.left-section {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.logo {
+    flex-shrink: 0;
+    position: relative;
+    width: 60px;
+    height: 60px;
+}
+
+.logo div {
+    position: absolute;
+    inset: 8px;
+    border-radius: 50%;
+    background-color: black;
+    border: 2px solid #ef4444;
+    box-shadow: rgba(255, 0, 0, 0.5) 0px 0px 20px, rgba(255, 0, 0, 0.3) 0px 0px 20px inset;
+    transform: rotate(22deg);
+}
+
+.brand-text {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: white;
+    font-family: 'Orbitron', sans-serif;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+    margin-left: 50px;
+}
+
+nav a {
+    color: #9CA3AF;
+    text-decoration: none;
+    font-size: 18px;
+    transition: color 0.3s, text-shadow 0.3s;
+}
+
+nav a:hover {
+    color: #FF1493;
+}
+
+nav a.active {
+    color: #00FFFF;
+    text-shadow: 0 0 5px #00FFFF, 0 0 10px #00FFFF;
+}
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px 20px;
+    }
+
+    .left-section {
+        gap: 10px;
+    }
+
+    nav {
+        margin-top: 10px;
+        margin-left: 0;
+        flex-wrap: wrap;
+    }
+}
+.content {
+    padding: 120px 30px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background-color: transparent; 
+    min-height: 100vh;
+    position: relative;
+    z-index: 1; 
+}
+
+.content h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.content p {
+    max-width: 800px;
+    margin-bottom: 20px;
+    color: #666;
+}
+
+.content ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.content li {
+    margin-bottom: 10px;
+    color: #666;
+}
+
+.matrix-bg {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none; 
+    z-index: -1; 
+}
+
+/* Градиент фона (темно-красный, как в Матрице) */
+.matrix-gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, #0a0000, #1a0505, #000000);
+}
+
+/* Сетка на фоне */
+.matrix-grid {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(0deg, rgba(255, 0, 0, 0.03) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255, 0, 0, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+
+/* Падающие линии */
+.matrix-line {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    width: 3px; /* Ширина для видимости */
+    background: linear-gradient(transparent, rgba(255, 0, 0, 0.8), transparent);
+    opacity: 0.8; /* Прозрачность для видимости */
+    animation: data-fall linear infinite;
+    z-index: 1000; /* Каждая линия на переднем плане, выше всех эффектов (включая молнии) */
+}
+
+/* Градиенты для затемнения сверху и снизу */
+.matrix-fade-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 32%;
+    background: linear-gradient(to bottom, rgba(153, 27, 27, 0.2), transparent);
+}
+
+.matrix-fade-bottom {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 32%;
+    background: linear-gradient(to top, rgba(153, 27, 27, 0.2), transparent);
+}
+
+/* Анимация падения линий */
+@keyframes data-fall {
+    0% {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.8;
+    }
+    90% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+}
+
+#matrix-lines {
+    z-index: 1000; 
+}
+
+.welcome-section .content {
+  padding: 8px 16px; 
+  margin: 0 auto;
+  max-width: 800px;
+  text-align: center;
+}
+
+.welcome-section .header {
+  margin-bottom: 4px; 
+  position: relative;
+}
+
+.glass-morphism {
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 255, 225, 0.2);
+  border-radius: 10px;
+  padding: 48px; /* Адаптировано под p-12 (48px) */
+  display: flex;
+  flex-direction: column;
+  gap: 24px; /* Для space-y-6 */
+}
+
+.welcome-block {
+    position: relative;
+    width: 100%;
+    max-width: 960px; /* Ширина сохранена */
+    margin: 60px auto; /* Сохранено */
+    z-index: 1;
+}
+
+.welcome-block svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 1)) drop-shadow(0 0 15px rgba(255, 255, 255, 0.8));
+}
+
+.welcome-block svg rect {
+    fill: none;
+    stroke: white;
+    stroke-width: 3;
+    rx: 8;
+    stroke-dasharray: 8, 4, 2, 4;
+    stroke-dashoffset: 338;
+    animation: lightning 5s linear infinite;
+}
+
+@keyframes lightning {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+.welcome-block .content {
+    padding: 6px 24px; 
+    border-radius: 8px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 24px; 
+}
+
+.welcome-block .content .header {
+    display: flex;
+    flex-direction: column;
+    gap: 8px; /* Для space-y-2 */
+    margin-bottom: 32px; /* Для mb-8 */
+}
+
+.welcome-block .content .header .icon-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px; /* Для gap-3 */
+    margin-bottom: 24px; /* Для mb-6 */
+}
+
+.welcome-block .content .header .line {
+    height: 1px;
+    width: 80px; /* Для w-20 */
+    background: linear-gradient(to right, transparent, #ef4444);
+}
+
+.welcome-block .content .header .line.reverse {
+    background: linear-gradient(to left, transparent, #ef4444);
+}
+
+.welcome-block .content .header .icon {
+    width: 32px; /* Для width-32 */
+    height: 32px; /* Для height-32 */
+    color: #ef4444;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.welcome-block .content h1 { /* Адаптировано под в коде text-3xl */
+    font-size: 1.875em; /* 30px - как text-3xl */
+    font-weight: bold;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    margin-bottom: 4px; /* Сохранено */
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.welcome-block .content .subtitle { /* Для subtitle (text-sm) */
+    font-size: 0.875em; /* 14px */
+    color: #ef4444;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-family: monospace;
+    margin-bottom: 24px; /* Для mb-8 в space-y-2 */
+}
+
+.welcome-block .content p { 
+    font-size: 1em; 
+    max-width: 672px; 
+    margin: 0 auto 16px; 
+    line-height: 1.5;
+}
+
+.welcome-block .content .buttons {
+    display: flex;
+    gap: 16px; /* Для gap-4 */
+    justify-content: center;
+    padding-top: 24px; /* Для pt-6 */
+}
+
+.welcome-block .content .buttons button {
+    font-weight: bold;
+    font-size: 1.125em; /* Для text-lg */
+    padding: 24px 32px; /* Для py-6 px-8 */
+    border-radius: 6px;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.welcome-block .content .buttons .primary {
+    background: #dc2626;
+    color: white;
+    border: none;
+}
+
+.welcome-block .content .buttons .primary:hover {
+    background: #b91c1c;
+}
+
+.welcome-block .content .buttons .secondary {
+    background: transparent;
+    color: #ef4444;
+    border: 2px solid #ef4444;
+}
+
+.welcome-block .content .buttons .secondary:hover {
+    background: #ef4444;
+    color: white;
+}
+.access-btn {
+    border: 2px solid #ef4444; /* border-red-500 */
+    color: #ef4444; /* text-red-500 */
+    background-color: #120623; /* новый внутренний цвет */
+    font-weight: bold; /* font-bold */
+    font-size: 1.125rem; /* text-lg */
+    padding: 1.5rem 2rem; /* px-8 py-6 */
+    transition: all 0.3s ease; /* transition-all */
+    border-radius: 0.375rem; /* rounded-md для кнопок */
+}
+
+.access-btn:hover {
+    background-color: #ef4444; /* hover:bg-red-500 */
+    color: white; /* hover:text-white */
+}
+
+
+
+
+
+

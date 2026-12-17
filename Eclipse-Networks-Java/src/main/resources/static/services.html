@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECLIPSE NETWORKS - Услуги</title>
+</head>
+<body>
+    <div class="matrix-bg">
+        <div class="matrix-gradient"></div>
+        <div class="matrix-grid"></div>
+        <div id="matrix-lines"></div>
+        <div class="matrix-fade-top"></div>
+        <div class="matrix-fade-bottom"></div>
+    </div>
+
+    <header>
+        <div class="left-section">
+            <div class="logo">
+                <div></div>
+            </div>
+            <h1 class="brand-text">ECLIPSE NETWORKS</h1>
+        </div>
+        
+        <nav id="nav-links">
+            <a href="home.html">Главная</a>
+            <a href="services.html">Услуги</a>
+            <a href="audits.html">Аудиты</a>
+            <a href="faq.html">FAQ</a>
+            <a href="contacts.html">Контакты</a>
+        </nav>
+    </header>
+
+    <div class="content">
+        <div class="slider-container">
+            <div class="slides">
+                <div class="slide">
+                    <div class="service-box">
+                        <h3>Penetration Testing</h3>
+                        <p>Мы проводим симуляцию реальных атак на вашу систему, чтобы выявить уязвимости перед злоумышленниками. Инструменты: Kali Linux, Metasploit, Nmap.</p>
+                    </div>
+                </div>
+                <div class="slide">
+                    <div class="service-box">
+                        <h3>Vulnerability Assessment</h3>
+                        <p>Комплексное сканирование сети и приложений на слабые места. Отчет с рекомендациями по исправлению рисков с помощью Nessus и OWASP.</p>
+                    </div>
+                </div>
+                <div class="slide">
+                    <div class="service-box">
+                        <h3>Security Consulting</h3>
+                        <p>Разработка стратегий защиты для корпоративных систем. Аудит политик, обучение сотрудников и внедрение лучших практик в кибербезопасности.</p>
+                    </div>
+                </div>
+            </div>
+            <button class="slider-btn prev-btn">&larr;</button>
+            <button class="slider-btn next-btn">&rarr;</button>
+        </div>
+    </div>
+
+    <script>
+        // Код матричных линий
+        const linesContainer = document.getElementById('matrix-lines');
+        const numLines = 80;
+        for (let i = 0; i < numLines; i++) {
+            const line = document.createElement('div');
+            line.className = 'matrix-line';
+            line.style.left = Math.random() * 100 + '%';
+            const duration = 8 + Math.random() * 6;
+            line.style.animationDuration = duration + 's';
+            line.style.animationDelay = -(Math.random() * duration) + 's';
+            linesContainer.appendChild(line);
+        }
+
+        // Код активных ссылок
+        function setActiveLink() {
+            const links = document.querySelectorAll('#nav-links a');
+            const currentPath = window.location.pathname.split('/').pop();
+            const currentFile = currentPath ? currentPath.split('?')[0] : '';
+
+            links.forEach(link => {
+                link.classList.remove('active');
+                const linkHref = link.getAttribute('href');
+                if (linkHref === currentFile) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('load', setActiveLink);
+
+        // Новая логика слайдера: точное показывание текущего слайда (без translateX, с display)
+        let currentIndex = 0; // Начинаем с первого слайда
+        const slides = document.querySelectorAll('.slide');
+        const prevBtn = document.querySelector('.prev-btn');
+        const nextBtn = document.querySelector('.next-btn');
+        const totalSlides = slides.length;
+
+        // Функция показа только текущего слайда
+        function updateSlides() {
+            slides.forEach((slide, index) => {
+                slide.style.display = (index === currentIndex) ? 'flex' : 'none';
+            });
+            console.log(`Показан слайд ${currentIndex + 1} из ${totalSlides}`);
+        }
+
+        // Инициализация: прячем все и показываем первый
+        function initializeSlider() {
+            slides.forEach(slide => slide.style.display = 'none');
+            if (slides[currentIndex]) {
+                slides[currentIndex].style.display = 'flex';
+            }
+            console.log('Слайдер инициализирован: первый слайд показан.', totalSlides, 'слайдов найдено.');
+        }
+
+        // Обработчики кнопок
+        if (nextBtn) {
+            nextBtn.addEventListener('click', () => {
+                currentIndex = (currentIndex + 1) % totalSlides;
+                updateSlides();
+            });
+        }
+
+        if (prevBtn) {
+            prevBtn.addEventListener('click', () => {
+                currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+                updateSlides();
+            });
+        }
+
+        // Инициализация на загрузке DOM (с небольшой задержкой для гарантии)
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(initializeSlider, 100);
+        });
+    </script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECLIPSE NETWORKS - FAQ</title>
+    <style>
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: left;
+            color: white;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .faq-question {
+            background-color: rgba(0, 0, 0, 0.7);
+            border: 1px solid rgba(239, 68, 68, 0.5);
+            border-radius: 0.375rem;
+            padding: 1rem;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s, border-color 0.3s;
+            font-size: 1.125rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .faq-question:hover {
+            background-color: rgba(0, 0, 0, 0.9);
+            border-color: rgba(239, 68, 68, 0.8);
+        }
+
+        .faq-answer {
+            background-color: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: 0.375rem;
+            padding: 1rem;
+            margin-bottom: 10px;
+            font-size: 1rem;
+            color: #e5e7eb;
+            display: none; /* Изначально скрыты */
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; max-height: 0; }
+            to { opacity: 1; max-height: 1000px; }
+        }
+
+        .faq-question.active {
+            border-color: rgba(239, 68, 68, 1);
+            box-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+        }
+
+        .faq-answer.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="matrix-bg">
+        <div class="matrix-gradient"></div>
+        <div class="matrix-grid"></div>
+        <div id="matrix-lines"></div>
+        <div class="matrix-fade-top"></div>
+        <div class="matrix-fade-bottom"></div>
+    </div>
+
+    <header>
+        <div class="left-section">
+            <div class="logo">
+                <div></div>
+            </div>
+            <h1 class="brand-text">ECLIPSE NETWORKS</h1>
+        </div>
+        
+        <nav id="nav-links">
+            <a href="home.html">Главная</a>
+            <a href="services.html">Услуги</a>
+            <a href="audits.html">Аудиты</a>
+            <a href="faq.html">FAQ</a>
+            <a href="contacts.html">Контакты</a>
+        </nav>
+    </header>
+
+    <div class="content">
+        <h2 class="contacts-title">ЧАСТО ЗАДАВАЕМЫЕ ВОПРОСЫ</h2>
+        <p class="welcome-text" style="text-align: center; margin-bottom: 30px;">Здесь вы найдёте ответы на наиболее распространённые вопросы о наших услугах, процессах и компании. Если у вас есть дополнительные вопросы, свяжитесь с нами через страницу Контактов.</p>
+
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question">Что такое ECLIPSE NETWORKS?</div>
+                <div class="faq-answer">ECLIPSE NETWORKS — это специализированная компания в области кибербезопасности и информационных технологий. Мы предоставляем услуги по аудиту сотрудникам, а клиентам устранение конкурентов, а также разработке и защите ваших сетей.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Какие услуги вы предлагаете?</div>
+                <div class="faq-answer">Мы предлагаем полный спектр услуг: анализ уязвимостей, пентесты (этические взломы), разработку защищённых приложений, консалтинг по кибербезопасности и аудит инфраструктуры. Все услуги адаптированы под суровые условия современной цифровой среды.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Как проходит процесс аудита системы?</div>
+                <div class="faq-answer">Аудит начинается с консультации, где мы определяем цели и объём. Затем проводим глубокий анализ: сканы уязвимостей, ручные проверки и моделирование атак. По итогам вы получаете отчёт с рекомендациями и планом действий. Весь процесс прозрачный и конфиденциальный.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Есть ли поддержка после завершения проекта?</div>
+                <div class="faq-answer">Да, мы предоставляем пост-обслуживание: мониторинг, обновления и консультации в течение согласованного периода. Для постоянных клиентов доступна круглосуточная поддержка по экстренным вопросам.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Как связаться с вами?</div>
+                <div class="faq-answer">Перейдите на страницу Контактов. Там вы найдёте нашу почту, телефон и форму обратной связи. Мы отвечаем оперативно — в течение 24 часов.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Какие требования к клиентам для сотрудничества?</div>
+                <div class="faq-answer">Мы работаем с компаниями и индивидуалами уровнями, от стартапов до корпораций. Основное — уважение к этике: мы не участвуем в незаконных действиях. Достаточно NDA и начального брифинга.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Можно ли заказать кастомную разработку?</div>
+                <div class="faq-answer">Абсолютно. Мы создаём уникальные решения: от защищённых приложений до сетевых архитектур. Обсудим ваши идеи на консультации — дадим предварительную оценку сроков и стоимости.</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        
+        const linesContainer = document.getElementById('matrix-lines');
+        const numLines = 80;
+        for (let i = 0; i < numLines; i++) {
+            const line = document.createElement('div');
+            line.className = 'matrix-line';
+            line.style.left = Math.random() * 100 + '%';
+            const duration = 8 + Math.random() * 6;
+            line.style.animationDuration = duration + 's';
+            line.style.animationDelay = -(Math.random() * duration) + 's';
+            linesContainer.appendChild(line);
+        }
+
+        // Функция для установки активной ссылки
+        function setActiveLink() {
+            const links = document.querySelectorAll('#nav-links a');
+            const currentPath = window.location.pathname.split('/').pop();
+            const currentFile = currentPath ? currentPath.split('?')[0] : '';
+
+            links.forEach(link => {
+                link.classList.remove('active');
+                const linkHref = link.getAttribute('href');
+                if (linkHref === currentFile) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('load', setActiveLink);
+
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            const questions = document.querySelectorAll('.faq-question');
+            questions.forEach(question => {
+                question.addEventListener('click', function() {
+                    const answer = this.nextElementSibling;
+                    this.classList.toggle('active');
+                    answer.classList.toggle('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

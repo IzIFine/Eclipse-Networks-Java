@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" type="text/css" href="css/styleaudits.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECLIPSE NETWORKS - Аудиты</title>
+</head>
+<body>
+    <div class="matrix-bg">
+        <div class="matrix-gradient"></div>
+        <div class="matrix-grid"></div>
+        <div id="matrix-lines"></div>
+        <div class="matrix-fade-top"></div>
+        <div class="matrix-fade-bottom"></div>
+    </div>
+
+    <header>
+        <div class="left-section">
+            <div class="logo">
+                <div></div>
+            </div>
+            <h1 class="brand-text">ECLIPSE NETWORKS</h1>
+        </div>
+        
+        <nav id="nav-links">
+            <a href="home.html">Главная</a>
+            <a href="services.html">Услуги</a>
+            <a href="audits.html" class="active">Аудиты</a>
+            <a href="faq.html">FAQ</a>
+            <a href="contacts.html">Контакты</a>
+        </nav>
+    </header>
+<div class="welcome-block">
+    <div class="glass-morphism content">
+        <div class="header">
+            <div class="icon-section">
+                <div class="line"></div>
+                <div class="welcome-text">
+                    Добро пожаловать в систему
+                </div>
+                <div class="line reverse"></div>
+            </div>
+            <h3 class="identification-title">Identification</h3>
+            <p>Для доступа к учебной платформе используйте выданные идентификатор сотрудника и пароль.</p>
+            <button class="login-button" onclick="window.location.href='/employee-login'">ПЕРЕЙТИ КО ВХОДУ</button>
+        </div>
+    </div>
+</div>
+
+</div>
+
+
+    <script>
+        const linesContainer = document.getElementById('matrix-lines');
+        const numLines = 80;
+        for (let i = 0; i < numLines; i++) {
+            const line = document.createElement('div');
+            line.className = 'matrix-line';
+            line.style.left = Math.random() * 100 + '%';
+            const duration = 8 + Math.random() * 6;
+            line.style.animationDuration = duration + 's';
+            line.style.animationDelay = -(Math.random() * duration) + 's';
+            linesContainer.appendChild(line);
+        }
+
+        function setActiveLink() {
+            const links = document.querySelectorAll('#nav-links a');
+            const currentPath = window.location.pathname.split('/').pop();
+            const currentFile = currentPath ? currentPath.split('?')[0] : '';
+
+            links.forEach(link => {
+                link.classList.remove('active');
+                const linkHref = link.getAttribute('href');
+                if (linkHref === currentFile) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('load', setActiveLink);
+    </script>
+     
+</body>
+</html>
+
+
+
